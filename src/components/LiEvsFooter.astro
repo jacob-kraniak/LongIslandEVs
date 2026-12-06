@@ -1,0 +1,19 @@
+---
+import siteData from "../data/site.yml";
+import type { LiEvsSite } from "../lib/types";
+
+const site = siteData as unknown as LiEvsSite;
+const year = new Date().getFullYear();
+---
+
+<footer class="lievs-footer">
+  <div class="lievs-footer__inner">
+    <div>© {year} {site.footer.credit}</div>
+    <div>
+      {site.footer.sourceLabel}:{" "}
+      <a class="lievs-link" href={site.footer.sourceHref} target="_blank" rel="noopener">
+        {site.footer.sourceText}
+      </a>
+    </div>
+  </div>
+</footer>
