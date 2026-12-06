@@ -1,0 +1,14 @@
+# Landing hero. Keep the first viewport lean: brand mark, one headline, one lede, CTAs.
+
+documentTitle: "Long Island EVs"
+headline: Community EV education for Long Island and Metro New York
+lede: >-
+  Educating local neighborhoods on going electric, tracking new charging builds
+  around the island, and volunteering with community outreach partners.
+ctas:
+  - label: Connect
+    href: /connect/
+    primary: true
+  - label: Appearances
+    href: /appearances/
+    primary: false

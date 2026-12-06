@@ -1,0 +1,18 @@
+# Connect page — external social presence only (no embeds in v1).
+
+documentTitle: "Connect · Long Island EVs"
+heading: Connect
+lede: Follow Long Island EVs across social channels, or open the Linktree hub.
+socials:
+  - label: X
+    handle: "@LongIslandEVs"
+    href: https://x.com/LongIslandEVs
+  - label: Instagram
+    handle: "@longislandevs"
+    href: https://www.instagram.com/longislandevs/
+  - label: YouTube
+    handle: "@LongIslandEVs"
+    href: https://www.youtube.com/@LongIslandEVs
+  - label: Linktree
+    handle: linktr.ee/LongIslandEVs
+    href: https://linktr.ee/LongIslandEVs
