@@ -1,0 +1,71 @@
+# Unified Appearances feed (speaking, media, and outside press).
+# Tags are data-driven for list display / future filtering.
+# Dates are ISO YYYY-MM-DD from source metadata only — omit if unknown.
+
+documentTitle: "Appearances · Long Island EVs"
+heading: Appearances
+lede: >-
+  Speaking, interviews, podcasts, video, and press mentions from Long Island EVs
+  work and related community events. Newest first.
+items:
+  - title: "Driverless cars, mandatory alcohol detectors: Can technology save Long Island from its dangerous roads?"
+    href: https://www.newsday.com/long-island/transportation/dangerous-roads-technology-solutions-j4zldvw9
+    date: "2026-05-04"
+    type: Article
+    source: Newsday
+    publisher: Newsday
+    author: Peter Gill
+    thumbnail: /thumbs/newsday-dangerous-roads.jpg
+    thumbnailAlt: Newsday article thumbnail
+
+  - title: "(LIVE) Electrify Expo - New York: Drive Electric Long Island"
+    href: https://open.spotify.com/episode/3HBKSv9lUSF3Q4vp5lKkYR
+    date: "2022-09-09"
+    type: Podcast
+    source: Spotify
+    publisher: Electrify Podcast
+    author: Electrify Podcast
+    thumbnail: /thumbs/spotify-electrify-expo.jpg
+    thumbnailAlt: Electrify Expo Spotify episode artwork
+
+  - title: Electric vehicles make their mark on Long Island
+    href: https://longislandadvocate.com/electric-vehicles-make-their-mark-on-long-island/
+    date: "2022-05-31"
+    type: Article
+    source: Long Island Advocate
+    publisher: Long Island Advocate
+    author: LI Advocate
+    thumbnail: /thumbs/li-advocate-evs.jpg
+    thumbnailAlt: Long Island Advocate article image
+
+  - title: EV101 Session - Farmingdale EV Symposium
+    href: https://youtu.be/Lcq2Yuh7WLM
+    date: "2025-06-06"
+    type: Video
+    source: YouTube
+    publisher: Drive Electric Long Island
+    author: Drive Electric Long Island
+    thumbnail: /thumbs/youtube-ev101.jpg
+    thumbnailAlt: YouTube thumbnail for EV101 Farmingdale session
+
+  - title: Creator of Long Island EVs talks about electric vehicles on Long Island
+    href: https://youtu.be/mG3budkv6Kc
+    date: "2022-05-16"
+    type: Video
+    source: YouTube
+    publisher: YouTube
+    author: Megan Naftali
+    thumbnail: /thumbs/youtube-creator-interview.jpg
+    thumbnailAlt: YouTube thumbnail for Long Island EVs creator interview
+
+  - title: Farmingdale State College EV Symposium — EV 101 breakout sessions
+    href: https://www.farmingdale.edu/resc/ev_symposium_2023_speakers_page.shtml
+    date: "2023-10-10"
+    type: Speaking
+    source: Farmingdale State College
+    publisher: Farmingdale State College
+    author: Long Island EVs
+    thumbnail: /wordmark.png
+    thumbnailAlt: Long Island EVs wordmark
+    thumbnailFit: contain
+    note: Listed on the 2023 speakers page (date = page last modified)
