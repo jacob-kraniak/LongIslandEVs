@@ -11,3 +11,9 @@ node_modules/
 !.env.example
 .DS_Store
 *.log
+
+# Materialized from assets-b64/ during build
+/public/wordmark.png
+/public/canva-banner.png
+/public/x-banner-*.jpg
+/public/thumbs/
