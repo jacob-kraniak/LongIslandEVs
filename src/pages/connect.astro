@@ -16,14 +16,22 @@ const site = siteData as unknown as LiEvsSite;
 
     <ul class="lievs-list">
       {
-        page.socials.map((item) => (
-          <li>
-            <span class="lievs-meta">{item.label}</span>
-            <a class="lievs-item-title" href={item.href} target="_blank" rel="noopener">
-              {item.handle}
-            </a>
-          </li>
-        ))
+        page.socials.map((item) => {
+          const external = /^https?:\/\//i.test(item.href);
+          return (
+            <li>
+              <span class="lievs-meta">{item.label}</span>
+              <a
+                class="lievs-item-title"
+                href={item.href}
+                target={external ? "_blank" : undefined}
+                rel={external ? "noopener" : undefined}
+              >
+                {item.handle}
+              </a>
+            </li>
+          );
+        })
       }
     </ul>
   </section>
