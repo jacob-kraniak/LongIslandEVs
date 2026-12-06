@@ -1,0 +1,35 @@
+---
+import LiEvsLayout from "../layouts/LiEvsLayout.astro";
+import aboutData from "../data/about.yml";
+import siteData from "../data/site.yml";
+import type { LiEvsAbout, LiEvsSite } from "../lib/types";
+
+const page = aboutData as unknown as LiEvsAbout;
+const site = siteData as unknown as LiEvsSite;
+---
+
+<LiEvsLayout title={page.documentTitle} description={site.description} activeId="about">
+  <section class="lievs-section">
+    <p class="lievs-kicker">{site.brand}</p>
+    <h1 class="lievs-h1">{page.heading}</h1>
+    <p class="lievs-lede">{page.lede}</p>
+
+    <h2 class="lievs-h2">{page.focusHeading}</h2>
+    <p class="lievs-lede" style="margin-bottom: 1.75rem;">{page.focus}</p>
+
+    <h2 class="lievs-h2">{page.missionHeading}</h2>
+    <ul class="lievs-list">
+      {
+        page.mission.map((item) => (
+          <li>{item}</li>
+        ))
+      }
+    </ul>
+
+    <h2 class="lievs-h2" style="margin-top: 2rem;">{page.deliHeading}</h2>
+    <p class="lievs-mute" style="margin-bottom: 0.75rem;">{page.deli.note}</p>
+    <p>
+      <a class="lievs-link" href={page.deli.href} target="_blank" rel="noopener">{page.deli.label}</a>
+    </p>
+  </section>
+</LiEvsLayout>

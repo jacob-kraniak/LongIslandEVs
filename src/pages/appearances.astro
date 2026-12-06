@@ -1,0 +1,124 @@
+---
+import LiEvsLayout from "../layouts/LiEvsLayout.astro";
+import mediaData from "../data/media.yml";
+import siteData from "../data/site.yml";
+import type { LiEvsMedia, LiEvsSite } from "../lib/types";
+import { withBase } from "../lib/base";
+
+const page = mediaData as unknown as LiEvsMedia;
+const site = siteData as unknown as LiEvsSite;
+
+const dateFmt = new Intl.DateTimeFormat("en-US", {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+  timeZone: "America/New_York",
+});
+
+function formatDate(iso?: string): string | null {
+  if (!iso) return null;
+  const [y, m, d] = iso.split("-").map(Number);
+  if (!y || !m || !d) return null;
+  return dateFmt.format(new Date(Date.UTC(y, m - 1, d, 12)));
+}
+
+const items = [...page.items].sort((a, b) => {
+  if (a.date && b.date) return b.date.localeCompare(a.date);
+  if (a.date) return -1;
+  if (b.date) return 1;
+  return a.title.localeCompare(b.title);
+});
+
+const filterTypes = [...new Set(items.map((item) => item.type))];
+---
+
+<LiEvsLayout title={page.documentTitle} description={site.description} activeId="appearances">
+  <section class="lievs-section">
+    <p class="lievs-kicker">{site.brand}</p>
+    <h1 class="lievs-h1">{page.heading}</h1>
+    <p class="lievs-lede">{page.lede}</p>
+
+    <div class="lievs-appear-filters" role="group" aria-label="Filter by type">
+      <button type="button" class="lievs-appear-filter is-active" data-filter="all">All</button>
+      {
+        filterTypes.map((type) => (
+          <button type="button" class="lievs-appear-filter" data-filter={type}>
+            {type}
+          </button>
+        ))
+      }
+    </div>
+
+    <ul class="lievs-appear-list">
+      {
+        items.map((item) => {
+          const displayDate = formatDate(item.date);
+          const tags = [
+            { label: "Source", value: item.source },
+            { label: "Author", value: item.author },
+            { label: "Date", value: displayDate ?? "Date TBD" },
+            { label: "Type", value: item.type },
+            { label: "Publisher", value: item.publisher },
+          ];
+          return (
+            <li class="lievs-appear-item" data-type={item.type}>
+              <a
+                class:list={["lievs-appear-thumb", item.thumbnailFit === "contain" && "lievs-appear-thumb--contain"]}
+                href={item.href}
+                target="_blank"
+                rel="noopener"
+                tabindex="-1"
+                aria-hidden="true"
+              >
+                <img
+                  src={withBase(item.thumbnail)}
+                  alt=""
+                  width="160"
+                  height="120"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <div class="lievs-appear-body">
+                {displayDate ? (
+                  <time class="lievs-appear-date" datetime={item.date}>
+                    {displayDate}
+                  </time>
+                ) : (
+                  <span class="lievs-appear-date lievs-appear-date--pending">Date TBD</span>
+                )}
+                <a class="lievs-item-title" href={item.href} target="_blank" rel="noopener">
+                  {item.title}
+                </a>
+                {item.note && <span class="lievs-item-note">{item.note}</span>}
+                <ul class="lievs-appear-tags">
+                  {tags.map((tag) => (
+                    <li>
+                      <span class="lievs-appear-tag-label">{tag.label}</span>
+                      <span class="lievs-appear-tag-value">{tag.value}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
+</LiEvsLayout>
+
+<script>
+  const filters = document.querySelectorAll(".lievs-appear-filter");
+  const rows = document.querySelectorAll(".lievs-appear-item");
+
+  filters.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const value = btn.dataset.filter || "all";
+      filters.forEach((other) => other.classList.toggle("is-active", other === btn));
+      rows.forEach((row) => {
+        row.hidden = !(value === "all" || row.dataset.type === value);
+      });
+    });
+  });
+</script>

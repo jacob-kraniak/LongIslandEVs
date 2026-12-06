@@ -1,0 +1,30 @@
+---
+import LiEvsLayout from "../layouts/LiEvsLayout.astro";
+import socialsData from "../data/socials.yml";
+import siteData from "../data/site.yml";
+import type { LiEvsSocials, LiEvsSite } from "../lib/types";
+
+const page = socialsData as unknown as LiEvsSocials;
+const site = siteData as unknown as LiEvsSite;
+---
+
+<LiEvsLayout title={page.documentTitle} description={site.description} activeId="connect">
+  <section class="lievs-section">
+    <p class="lievs-kicker">{site.brand}</p>
+    <h1 class="lievs-h1">{page.heading}</h1>
+    <p class="lievs-lede">{page.lede}</p>
+
+    <ul class="lievs-list">
+      {
+        page.socials.map((item) => (
+          <li>
+            <span class="lievs-meta">{item.label}</span>
+            <a class="lievs-item-title" href={item.href} target="_blank" rel="noopener">
+              {item.handle}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</LiEvsLayout>
