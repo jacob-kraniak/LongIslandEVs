@@ -35,11 +35,11 @@ Astro microsite (GitHub Pages project site): [jacob-kraniak.github.io/LongIsland
 
 ```bash
 npm install
-npm run dev    # local preview
-npm run build  # output in dist/
+npm run dev    # materializes images, then local preview
+npm run build  # materializes images, then writes dist/
 ```
 
-Site source lives under `src/`; YAML copy is in `src/data/`. The Pages deploy workflow is `.github/workflows/pages.yml` (requires **Settings → Pages → Build and deployment → GitHub Actions**).
+Site source lives under `src/`; YAML copy is in `src/data/`. Image binaries are stored as base64 under `assets-b64/` and written into `public/` by `npm run materialize-assets` (runs automatically before `dev`/`build`). The Pages deploy workflow is `.github/workflows/pages.yml` (requires **Settings → Pages → Build and deployment → GitHub Actions**).
 
 ## Repository Contents
 This repository holds the public LI-EVs site plus tooling and docs:
