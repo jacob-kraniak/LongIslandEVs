@@ -14,6 +14,8 @@ const manifest = [
   "thumbs/youtube-creator-interview.jpg",
   "thumbs/youtube-ev101.jpg",
   "thumbs/news12-ev-parade-50000.jpg",
+  "thumbs/braver-angels-ev-politics.jpg",
+  "thumbs/newsday-used-tesla-prices.jpg",
 ];
 
 for (const rel of manifest) {

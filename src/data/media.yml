@@ -18,6 +18,29 @@ items:
     thumbnail: /thumbs/newsday-dangerous-roads.jpg
     thumbnailAlt: Newsday article thumbnail
 
+  - title: "Musk backlash hits Tesla prices — but some Long Islanders see a buying opportunity"
+    href: https://www.newsday.com/business/used-tesla-elon-musk-ocxred7x
+    date: "2025-06-17"
+    type: Article
+    source: Newsday
+    publisher: Newsday
+    author: Lee Meyer
+    thumbnail: /thumbs/newsday-used-tesla-prices.jpg
+    thumbnailAlt: Newsday article on used Tesla prices
+    note: Quoted as founder of Long Island EVs.
+
+  - title: "The Politics of Electric Vehicles (EVs) — Braver Angels Q&A with NYS Assemblyman Keith Brown"
+    href: https://www.eventbrite.com/e/the-politics-of-electric-vehicles-evs-a-braver-angels-qa-with-nys-assemblyman-keith-brown-registration-1336153433889
+    date: "2025-05-15"
+    type: Speaking
+    source: Braver Angels
+    publisher: Braver Angels
+    author: Long Island EVs
+    thumbnail: /thumbs/braver-angels-ev-politics.jpg
+    thumbnailAlt: Eventbrite banner for Braver Angels EV politics Q&A
+    note: >-
+      Guest speaker at East Northport Library. No public recording located.
+
   - title: Car parade celebrates registration of 50,000 electric vehicles on Long Island
     href: https://longisland.news12.com/car-parade-celebrates-registration-of-50000-electric-vehicles-on-long-island
     date: "2024-01-24"
