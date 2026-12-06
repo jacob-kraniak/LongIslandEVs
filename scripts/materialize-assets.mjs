@@ -13,6 +13,7 @@ const manifest = [
   "thumbs/spotify-electrify-expo.jpg",
   "thumbs/youtube-creator-interview.jpg",
   "thumbs/youtube-ev101.jpg",
+  "thumbs/news12-ev-parade-50000.jpg",
 ];
 
 for (const rel of manifest) {

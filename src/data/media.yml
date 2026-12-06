@@ -18,6 +18,20 @@ items:
     thumbnail: /thumbs/newsday-dangerous-roads.jpg
     thumbnailAlt: Newsday article thumbnail
 
+  - title: Car parade celebrates registration of 50,000 electric vehicles on Long Island
+    href: https://longisland.news12.com/car-parade-celebrates-registration-of-50000-electric-vehicles-on-long-island
+    date: "2024-01-24"
+    type: Article
+    source: News 12 Long Island
+    publisher: News 12
+    author: News 12 Staff
+    thumbnail: /thumbs/news12-ev-parade-50000.jpg
+    thumbnailAlt: News 12 coverage of the Long Island EV registration parade
+    note: >-
+      Long Island EVs vehicle led the parade and was on display at the event
+      (not named in the piece). Related Instagram:
+      https://www.instagram.com/p/C2fg6p2OBZv/
+
   - title: "(LIVE) Electrify Expo - New York: Drive Electric Long Island"
     href: https://open.spotify.com/episode/3HBKSv9lUSF3Q4vp5lKkYR
     date: "2022-09-09"
