@@ -12,7 +12,7 @@
     "materialize-assets": "node scripts/materialize-assets.mjs"
   },
   "dependencies": {
-    "astro": "^5.18.2",
+    "astro": "^7.4.14",
     "yaml": "^2.6.1"
   },
   "engines": {
