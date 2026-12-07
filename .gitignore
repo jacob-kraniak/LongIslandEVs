@@ -1,0 +1,19 @@
+# build
+dist/
+.astro/
+
+# deps
+node_modules/
+
+# env / OS
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+
+# Materialized from assets-b64/ during build
+/public/wordmark.png
+/public/canva-banner.png
+/public/x-banner-*.jpg
+/public/thumbs/

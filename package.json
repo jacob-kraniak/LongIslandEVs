@@ -1,0 +1,21 @@
+{
+  "name": "long-island-evs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Long Island EVs \u2014 community EV education microsite",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run materialize-assets && astro dev",
+    "build": "npm run materialize-assets && astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "materialize-assets": "node scripts/materialize-assets.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.18.2",
+    "yaml": "^2.6.1"
+  },
+  "engines": {
+    "node": ">=18.20.8"
+  }
+}

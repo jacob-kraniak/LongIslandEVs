@@ -30,13 +30,25 @@ Connect with the community across these platforms:
 ## Featured Media
 - Podcast appearance: [Electrify Podcast – Drive Electric LI and LongIslandEVs](https://open.spotify.com/episode/3HBKSv9lUSF3Q4vp5lKkYR) (Live from Electrify Expo, New York)
 
-## Repository Contents
-This repository serves as the central documentation hub for LongIslandEVs. Planned sections include:
+## Website
+Astro microsite (GitHub Pages project site): [jacob-kraniak.github.io/LongIslandEVs](https://jacob-kraniak.github.io/LongIslandEVs/)
 
-- EV charging station maps and guides (Long Island focus)
-- Incentive and rebate summaries
-- Event calendars and ride-and-drive recaps
-- Ownership tips and troubleshooting resources
+```bash
+npm install
+npm run dev    # materializes images, then local preview
+npm run build  # materializes images, then writes dist/
+```
+
+Site source lives under `src/`; YAML copy is in `src/data/`. Image binaries are stored as base64 under `assets-b64/` and written into `public/` by `npm run materialize-assets` (runs automatically before `dev`/`build`). The Pages deploy workflow is `.github/workflows/pages.yml` (requires **Settings → Pages → Build and deployment → GitHub Actions**).
+
+## Repository Contents
+This repository holds the public LI-EVs site plus tooling and docs:
+
+- Astro microsite (`src/`, `public/`)
+- `AFDC_to_RSS_Discord.py` — AFDC → RSS/Discord helper
+- `EV-charging-API.md`, `long-island-ev-discord.md` — notes
+
+Planned content expansions still include charging maps, incentive summaries, event recaps, and ownership tips.
 
 Contributions, issues, and pull requests are welcome—particularly for data updates, documentation improvements, or new resources.
 

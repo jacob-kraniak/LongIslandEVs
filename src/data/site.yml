@@ -1,0 +1,31 @@
+# LI-EVs microsite chrome: brand, nav, footer, SEO defaults.
+# Section copy lives in the other files in this folder.
+# Paths are site-root relative; Astro `base` is applied in components.
+
+brand: Long Island EVs
+tagline: Community EV education for Long Island and Metro New York
+description: >-
+  Long Island EVs — community EV education for Long Island and Metro New York:
+  charging, incentives, ownership notes, and local events.
+wordmark: /wordmark.png
+heroImage: /x-banner-model3.jpg
+heroImageAlt: Jacob with a Tesla Model 3 showing a LongIslandEVs window decal
+ogImage: /x-banner-cybertruck.jpg
+# Accessible name for the icon-only back control (no literal << in the UI).
+backLabel: Back to portfolio
+backHref: https://jacob-kraniak.github.io/
+nav:
+  - id: about
+    href: /about/
+    label: About
+  - id: connect
+    href: /connect/
+    label: Connect
+  - id: appearances
+    href: /appearances/
+    label: Appearances
+footer:
+  credit: Long Island EVs
+  sourceLabel: Source
+  sourceHref: https://github.com/jacob-kraniak/LongIslandEVs
+  sourceText: github.com/jacob-kraniak/LongIslandEVs

@@ -1,0 +1,38 @@
+---
+import LiEvsHead from "../components/LiEvsHead.astro";
+import LiEvsNav from "../components/LiEvsNav.astro";
+import LiEvsFooter from "../components/LiEvsFooter.astro";
+import siteData from "../data/site.yml";
+import type { LiEvsSite } from "../lib/types";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  activeId?: string;
+}
+
+const site = siteData as unknown as LiEvsSite;
+const {
+  title = site.brand,
+  description = site.description,
+  image = site.ogImage,
+  activeId,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-theme="lievs">
+  <head>
+    <LiEvsHead title={title} description={description} image={image} />
+  </head>
+  <body class="lievs-body">
+    <div class="lievs-shell">
+      <LiEvsNav activeId={activeId} />
+      <main class="lievs-main">
+        <slot />
+      </main>
+      <LiEvsFooter />
+    </div>
+  </body>
+</html>

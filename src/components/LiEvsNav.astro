@@ -1,0 +1,79 @@
+---
+import siteData from "../data/site.yml";
+import type { LiEvsSite } from "../lib/types";
+import { withBase } from "../lib/base";
+
+interface Props {
+  activeId?: string;
+}
+
+const site = siteData as unknown as LiEvsSite;
+const { activeId } = Astro.props;
+---
+
+<header class="lievs-nav">
+  <div class="lievs-nav__inner">
+    <a class="lievs-nav__back" href={site.backHref} aria-label={site.backLabel} title={site.backLabel}>
+      <span class="lievs-nav__back-glyph" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+          <path
+            d="M14.5 5.5 8 12l6.5 6.5"
+            stroke="currentColor"
+            stroke-width="2.1"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          ></path>
+          <path
+            d="M9 12h9.5"
+            stroke="currentColor"
+            stroke-width="2.1"
+            stroke-linecap="round"
+          ></path>
+          <circle cx="5.2" cy="12" r="1.35" fill="currentColor"></circle>
+        </svg>
+      </span>
+      <span class="lievs-nav__back-hint">Portfolio</span>
+    </a>
+    <a class="lievs-nav__brand" href={withBase("/")} aria-label={site.brand}>
+      <img
+        class="lievs-nav__wordmark"
+        src={withBase(site.wordmark)}
+        alt=""
+        width="1251"
+        height="633"
+        decoding="async"
+      />
+    </a>
+    <button
+      type="button"
+      class="lievs-nav__toggle"
+      aria-expanded="false"
+      aria-controls="lievs-nav-links"
+      data-lievs-nav-toggle
+    >
+      Menu
+    </button>
+    <ul class="lievs-nav__links" id="lievs-nav-links" data-lievs-nav-links>
+      {
+        site.nav.map((item) => (
+          <li>
+            <a href={withBase(item.href)} aria-current={activeId === item.id ? "page" : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector("[data-lievs-nav-toggle]");
+  const links = document.querySelector("[data-lievs-nav-links]");
+  if (toggle instanceof HTMLButtonElement && links instanceof HTMLElement) {
+    toggle.addEventListener("click", () => {
+      const open = links.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+</script>
